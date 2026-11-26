@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DEADLANGUAGE,</title>
+<title>言語システム</title>
 <style>
   :root { --bg: #ffffff; --fg: #222222; --line: #999999; }
   @media (prefers-color-scheme: dark) {
@@ -30,7 +30,8 @@
   .talk p { line-height: 2.8; }
   .chain p { margin: 0; line-height: 1.5; }
   .arrow { text-align: center; }
-  .nav { text-align: center; margin: 0 0 2rem; } /* ← 変更：上に置くため余白を調整 */
+  .col .title { margin: 0 0 1.9em; line-height: 1.9; }
+  .nav { text-align: center; margin: 0 0 2rem; }
   button {
     font: inherit;
     color: var(--fg);
@@ -44,13 +45,14 @@
 </head>
 <body>
 <main>
-<div class="nav"><!-- ← 移動：ボタンを一番上へ -->
-  <button id="shuffle" type="button">ランダム ↻</button>
+<div class="nav">
+  <button id="shuffle" type="button">↻</button>
 </div>
 
 <div id="cols">
 
 <div class="col">
+<p class="title">言語システム</p>
 <p>言語は地域ごとに異なるものとして互換性のないまま領域化し別の領域へと接している。それぞれはエンコードされデコードを経て解釈され個人の良心や知性という濾過層を一度通過してから次の場所へと伝播される。濾過は完全ではなく不純物も熱も残ったまま移動する。それが誤解というバグへと変態する。誰も全体図を持たないままそれらはいつのまにか地表直上の電界域を世界が余さず覆う。</p>
 <p>調整は自己責任とされ善意は密度を上げすぎ理想は雑音として検出された。雑音はリダクションを拒否され背景として定着し清音だけが過剰な振幅とともに残った。雑音は層を越えまた層に重なり干渉し熱や振動とともに媒質を揺らした。残響は原因を忘れたまま循環し波形は変形されつつ再生されることもあった。それでもその発想が誤りだったとはだれにも断定できない。</p>
 <p>破綻したのは構想ではなく耐えきれなかった周囲の触媒だった。触媒は交換されず疲労だけが蓄積した。言語も同じだ。本来は誰もが渡れるはずの網だった。網目は均一ではなくそのポイントは場所ごとに異なる。だが張力が増しすぎて意味は堕落し沈黙だけが安寧だと誤認される。沈黙もまた信号として扱われ解釈から逃れられない。それでも送信を試みた者を嘲る理由はない。試みは常に未完成で失敗を再生し劣化再生産される。</p>
@@ -58,6 +60,7 @@
 </div>
 
 <div class="col talk">
+<p class="title">言語システム</p>
 <p>「聞こえる？」<br>
 「うーん、半分だけ」<br>
 「どっちの半分？」<br>
@@ -81,6 +84,7 @@
 </div>
 
 <div class="col chain">
+<p class="title">言語システム</p>
 <p>朝の公園で白い犬が赤い首輪をつけて走っていた。</p>
 <p class="arrow">↓</p>
 <p>朝の公園で白い犬が赤いものをつけて走っていた。</p>
@@ -139,7 +143,7 @@
   var original = Array.prototype.slice.call(wrap.children);
   var btn = document.getElementById('shuffle');
 
-  // 3列の全並び（6通り）。元の並び [0,1,2] も含む
+  // 3列の全並び(6通り)。元の並び [0,1,2] も含む
   var perms = [
     [0, 1, 2],
     [0, 2, 1],
@@ -151,7 +155,7 @@
   var current = null;
 
   function shuffle() {
-    // 直前と同じ並びだけは出さない（ボタンを押すと必ず変わる）
+    // 直前と同じ並びだけは出さない(ボタンを押すと必ず変わる)
     var choices = perms.filter(function (p) { return p !== current; });
     var pick = choices[Math.floor(Math.random() * choices.length)];
     current = pick;
